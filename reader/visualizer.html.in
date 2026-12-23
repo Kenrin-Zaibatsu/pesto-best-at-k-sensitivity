@@ -1,0 +1,92 @@
+<div class="intro compact">
+  <h1>Proposal visualizer</h1>
+  <p>For each adviser, average the best score across every group of <i>k</i> proposals. Remove up to one proposal from each side to see how that average changes. The 32 scores come from Qu et al. (2026).</p>
+</div>
+<noscript><p>Enable JavaScript to change the pools. The <a href="index.html">findings</a> include the original charts, tables and removal results.</p></noscript>
+<section id="tool" hidden aria-label="Compare the advisers">
+  <div class="controls">
+    <fieldset><legend>Task</legend><div class="switch">
+      <label><input type="radio" name="task" value="nanoGPT" checked>nanoGPT</label>
+      <label><input type="radio" name="task" value="GRPO">GRPO</label>
+    </div></fieldset>
+    <label>Remove from Base<select id="b"></select></label>
+    <label>Remove from PESTO<select id="p"></select></label>
+    <button class="reset" id="reset">Reset</button>
+  </div>
+  <div class="budget">
+    <label for="k">Tries per adviser</label>
+    <input id="k" type="range" min="1" max="8" value="3">
+    <output id="count" for="k"></output>
+    <span id="availability"></span>
+  </div>
+  <div class="readout" role="status" aria-atomic="true">
+    <div id="result"></div><div class="note" id="explain"></div>
+  </div>
+  <div class="duo compare">
+    <figure>
+      <figcaption id="metric"></figcaption>
+      <svg id="plot" class="plot" viewBox="0 0 442 234" role="img" aria-labelledby="metric result"></svg>
+      <div class="axis">Proposals tried (k)</div>
+      <div class="legend"><span class="base">Base</span><span class="pesto">PESTO</span></div>
+    </figure>
+    <div>
+      <h2 class="smalltitle" id="gap-label"></h2>
+      <div class="note">Select a row to inspect that budget.</div>
+      <div class="bars" id="bars" role="group" aria-labelledby="gap-label"></div>
+      <div class="directions"><span>← Base leads</span><span>PESTO leads →</span></div>
+    </div>
+  </div>
+  <div class="examples"><strong>Try an example</strong>
+    <a href="?task=nanoGPT&amp;k=3&amp;b=1&amp;p=7">B1 + P7</a>
+    <a href="?task=nanoGPT&amp;k=3&amp;b=5&amp;p=7">B5 + P7</a>
+    <a href="?task=nanoGPT&amp;k=3&amp;b=6&amp;p=7">B6 + P7</a>
+    <a href="?task=GRPO&amp;k=7&amp;p=4">GRPO without P4</a>
+    <a href="?task=GRPO&amp;k=1&amp;b=7">GRPO without B7</a>
+  </div>
+  <details>
+    <summary>Scores and gaps at every available budget</summary>
+    <div id="scores"></div>
+    <p class="note">Each group of <i>k</i> proposals is equally likely. The table averages the best score in each group and rounds each value separately. Positive gaps favor PESTO. Accuracy gaps use percentage points (pp).</p>
+  </details>
+  <details>
+    <summary>Proposal names and published scores</summary>
+    <p class="note">IDs belong to a single adviser and task. Matching numbers do not indicate paired experiments. A highlighted row marks an excluded proposal.</p>
+    <div class="duo" id="ledger"></div>
+    <a href="data/ledger.csv" download>Download the 32 published scores (CSV)</a>
+  </details>
+  <details>
+    <summary>All removals at the selected budget</summary>
+    <div id="omissions"></div>
+  </details>
+</section>
+<section class="story">
+  <h2>Reading the result</h2>
+  <div>
+    <p>PESTO leads on both original curves and after every single removal (224 of 224 comparisons). Of 896 comparisons with one removal per side, 893 favor PESTO. All three reversals occur at three tries on nanoGPT. <a href="index.html#reversals">Why these three?</a></p>
+    <p>These are expectations over fixed proposals. A higher chance of winning a given matchup can coexist with a worse average score. The four pools cannot measure uncertainty across new runs.</p>
+    <details>
+      <summary>Original pools · how often PESTO wins</summary>
+      <p>Count every pair of equally sized groups. Groups overlap across pairs.</p>
+      <div class="duo narrow">$pairs_nanoGPT $pairs_GRPO</div>
+    </details>
+    <details>
+      <summary>Original pools · where the mean gap comes from</summary>
+      <p>Rank 1 is the weakest. Each contribution is the signed gap at that rank divided by eight. Ranks describe the distributions without pairing proposals.</p>
+      <div class="duo narrow">$ranks_nanoGPT $ranks_GRPO</div>
+    </details>
+    <details>
+      <summary>GRPO · deleting or replacing B7</summary>
+      <p>B7 scored 11.6%. Giving it the next-lowest score is hypothetical and affects only the mean. Removing it also changes the groups available at higher budgets.</p>
+      $b7_table
+    </details>
+    <details>
+      <summary>GRPO · removing P4 at different budgets</summary>
+      $budget_table
+      <p>Only the second row uses unequal budgets. It compares the best remaining scores and falls outside the removal counts.</p>
+    </details>
+  </div>
+</section>
+<script id="data" type="application/json">$data</script>
+<script>
+$js
+</script>

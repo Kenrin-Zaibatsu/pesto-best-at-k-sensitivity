@@ -1,0 +1,320 @@
+{
+  "pools": {
+    "nanoGPT_Base": {
+      "curve": {
+        "1": {
+          "numerator": "68861/2500",
+          "denominator": 8,
+          "value": 3.44305,
+          "value_frac": "68861/20000"
+        },
+        "2": {
+          "numerator": "115077/1250",
+          "denominator": 28,
+          "value": 3.287914285714286,
+          "value_frac": "115077/35000"
+        },
+        "3": {
+          "numerator": "912417/5000",
+          "denominator": 56,
+          "value": 3.258632142857143,
+          "value_frac": "912417/280000"
+        },
+        "4": {
+          "numerator": "2278109/10000",
+          "denominator": 70,
+          "value": 3.2544414285714285,
+          "value_frac": "2278109/700000"
+        },
+        "5": {
+          "numerator": "455493/2500",
+          "denominator": 56,
+          "value": 3.2535214285714287,
+          "value_frac": "455493/140000"
+        },
+        "6": {
+          "numerator": "910937/10000",
+          "denominator": 28,
+          "value": 3.2533464285714286,
+          "value_frac": "910937/280000"
+        },
+        "7": {
+          "numerator": "260261/10000",
+          "denominator": 8,
+          "value": 3.2532625,
+          "value_frac": "260261/80000"
+        },
+        "8": {
+          "numerator": "8133/2500",
+          "denominator": 1,
+          "value": 3.2532,
+          "value_frac": "8133/2500"
+        }
+      },
+      "monotonic": true
+    },
+    "nanoGPT_PESTO": {
+      "curve": {
+        "1": {
+          "numerator": "261531/10000",
+          "denominator": 8,
+          "value": 3.2691375,
+          "value_frac": "261531/80000"
+        },
+        "2": {
+          "numerator": "45551/500",
+          "denominator": 28,
+          "value": 3.2536428571428573,
+          "value_frac": "45551/14000"
+        },
+        "3": {
+          "numerator": "18193/100",
+          "denominator": 56,
+          "value": 3.24875,
+          "value_frac": "2599/800"
+        },
+        "4": {
+          "numerator": "141982/625",
+          "denominator": 70,
+          "value": 3.2453028571428573,
+          "value_frac": "70991/21875"
+        },
+        "5": {
+          "numerator": "1815921/10000",
+          "denominator": 56,
+          "value": 3.242716071428571,
+          "value_frac": "1815921/560000"
+        },
+        "6": {
+          "numerator": "453693/5000",
+          "denominator": 28,
+          "value": 3.2406642857142858,
+          "value_frac": "453693/140000"
+        },
+        "7": {
+          "numerator": "259113/10000",
+          "denominator": 8,
+          "value": 3.2389125,
+          "value_frac": "259113/80000"
+        },
+        "8": {
+          "numerator": "32373/10000",
+          "denominator": 1,
+          "value": 3.2373,
+          "value_frac": "32373/10000"
+        }
+      },
+      "monotonic": true
+    },
+    "GRPO_Base": {
+      "curve": {
+        "1": {
+          "numerator": "1529/500",
+          "denominator": 8,
+          "value": 0.38225,
+          "value_frac": "1529/4000"
+        },
+        "2": {
+          "numerator": "6183/500",
+          "denominator": 28,
+          "value": 0.44164285714285717,
+          "value_frac": "6183/14000"
+        },
+        "3": {
+          "numerator": "12807/500",
+          "denominator": 56,
+          "value": 0.45739285714285716,
+          "value_frac": "12807/28000"
+        },
+        "4": {
+          "numerator": "3263/100",
+          "denominator": 70,
+          "value": 0.46614285714285714,
+          "value_frac": "3263/7000"
+        },
+        "5": {
+          "numerator": "13193/500",
+          "denominator": 56,
+          "value": 0.47117857142857145,
+          "value_frac": "13193/28000"
+        },
+        "6": {
+          "numerator": "6637/500",
+          "denominator": 28,
+          "value": 0.4740714285714286,
+          "value_frac": "6637/14000"
+        },
+        "7": {
+          "numerator": "951/250",
+          "denominator": 8,
+          "value": 0.4755,
+          "value_frac": "951/2000"
+        },
+        "8": {
+          "numerator": "119/250",
+          "denominator": 1,
+          "value": 0.476,
+          "value_frac": "119/250"
+        }
+      },
+      "monotonic": true
+    },
+    "GRPO_PESTO": {
+      "curve": {
+        "1": {
+          "numerator": "458/125",
+          "denominator": 8,
+          "value": 0.458,
+          "value_frac": "229/500"
+        },
+        "2": {
+          "numerator": "6617/500",
+          "denominator": 28,
+          "value": 0.47264285714285714,
+          "value_frac": "6617/14000"
+        },
+        "3": {
+          "numerator": "3347/125",
+          "denominator": 56,
+          "value": 0.47814285714285715,
+          "value_frac": "3347/7000"
+        },
+        "4": {
+          "numerator": "16811/500",
+          "denominator": 70,
+          "value": 0.4803142857142857,
+          "value_frac": "16811/35000"
+        },
+        "5": {
+          "numerator": "6741/250",
+          "denominator": 56,
+          "value": 0.4815,
+          "value_frac": "963/2000"
+        },
+        "6": {
+          "numerator": "3377/250",
+          "denominator": 28,
+          "value": 0.48242857142857143,
+          "value_frac": "3377/7000"
+        },
+        "7": {
+          "numerator": "1933/500",
+          "denominator": 8,
+          "value": 0.48325,
+          "value_frac": "1933/4000"
+        },
+        "8": {
+          "numerator": "121/250",
+          "denominator": 1,
+          "value": 0.484,
+          "value_frac": "121/250"
+        }
+      },
+      "monotonic": true
+    }
+  },
+  "advantage": {
+    "nanoGPT": {
+      "1": {
+        "base": "68861/20000",
+        "pesto": "261531/80000",
+        "gap": "13913/80000",
+        "gap_float": 0.1739125
+      },
+      "2": {
+        "base": "115077/35000",
+        "pesto": "45551/14000",
+        "gap": "2399/70000",
+        "gap_float": 0.03427142857142857
+      },
+      "3": {
+        "base": "912417/280000",
+        "pesto": "2599/800",
+        "gap": "2767/280000",
+        "gap_float": 0.009882142857142857
+      },
+      "4": {
+        "base": "2278109/700000",
+        "pesto": "70991/21875",
+        "gap": "6397/700000",
+        "gap_float": 0.009138571428571428
+      },
+      "5": {
+        "base": "455493/140000",
+        "pesto": "1815921/560000",
+        "gap": "6051/560000",
+        "gap_float": 0.010805357142857143
+      },
+      "6": {
+        "base": "910937/280000",
+        "pesto": "453693/140000",
+        "gap": "3551/280000",
+        "gap_float": 0.012682142857142857
+      },
+      "7": {
+        "base": "260261/80000",
+        "pesto": "259113/80000",
+        "gap": "287/20000",
+        "gap_float": 0.01435
+      },
+      "8": {
+        "base": "8133/2500",
+        "pesto": "32373/10000",
+        "gap": "159/10000",
+        "gap_float": 0.0159
+      }
+    },
+    "GRPO": {
+      "1": {
+        "base": "1529/4000",
+        "pesto": "229/500",
+        "gap": "303/4000",
+        "gap_float": 0.07575
+      },
+      "2": {
+        "base": "6183/14000",
+        "pesto": "6617/14000",
+        "gap": "31/1000",
+        "gap_float": 0.031
+      },
+      "3": {
+        "base": "12807/28000",
+        "pesto": "3347/7000",
+        "gap": "83/4000",
+        "gap_float": 0.02075
+      },
+      "4": {
+        "base": "3263/7000",
+        "pesto": "16811/35000",
+        "gap": "62/4375",
+        "gap_float": 0.014171428571428571
+      },
+      "5": {
+        "base": "13193/28000",
+        "pesto": "963/2000",
+        "gap": "289/28000",
+        "gap_float": 0.010321428571428572
+      },
+      "6": {
+        "base": "6637/14000",
+        "pesto": "3377/7000",
+        "gap": "117/14000",
+        "gap_float": 0.008357142857142856
+      },
+      "7": {
+        "base": "951/2000",
+        "pesto": "1933/4000",
+        "gap": "31/4000",
+        "gap_float": 0.00775
+      },
+      "8": {
+        "base": "119/250",
+        "pesto": "121/250",
+        "gap": "1/125",
+        "gap_float": 0.008
+      }
+    }
+  },
+  "winner_weights_sum_to_one": true,
+  "all_implementations_agree": true
+}

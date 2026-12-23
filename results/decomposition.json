@@ -1,0 +1,168 @@
+{
+  "nanoGPT": {
+    "mean_advantage": "13913/80000",
+    "mean_advantage_loss": 0.1739125,
+    "median_base": "65573/20000",
+    "median_pesto": "32657/10000",
+    "median_advantage": "259/20000",
+    "median_advantage_loss": 0.01295,
+    "rank_contributions": [
+      {
+        "rank_worst_first": 0,
+        "base": "40317/10000",
+        "pesto": "16687/5000",
+        "contrib": "6943/80000",
+        "contrib_loss": 0.0867875
+      },
+      {
+        "rank_worst_first": 1,
+        "base": "3823/1000",
+        "pesto": "6547/2000",
+        "contrib": "1099/16000",
+        "contrib_loss": 0.0686875
+      },
+      {
+        "rank_worst_first": 2,
+        "base": "2107/625",
+        "pesto": "8173/2500",
+        "contrib": "51/4000",
+        "contrib_loss": 0.01275
+      },
+      {
+        "rank_worst_first": 3,
+        "base": "32991/10000",
+        "pesto": "32683/10000",
+        "contrib": "77/20000",
+        "contrib_loss": 0.00385
+      },
+      {
+        "rank_worst_first": 4,
+        "base": "16291/5000",
+        "pesto": "32631/10000",
+        "contrib": "-49/80000",
+        "contrib_loss": -0.0006125
+      },
+      {
+        "rank_worst_first": 5,
+        "base": "32543/10000",
+        "pesto": "32541/10000",
+        "contrib": "1/40000",
+        "contrib_loss": 2.5e-05
+      },
+      {
+        "rank_worst_first": 6,
+        "base": "32537/10000",
+        "pesto": "16251/5000",
+        "contrib": "7/16000",
+        "contrib_loss": 0.0004375
+      },
+      {
+        "rank_worst_first": 7,
+        "base": "8133/2500",
+        "pesto": "32373/10000",
+        "contrib": "159/80000",
+        "contrib_loss": 0.0019875
+      }
+    ],
+    "rank_contributions_pct_of_total": [
+      49.9029684467764,
+      39.49543592323726,
+      7.331272910227844,
+      2.2137569179903687,
+      -0.35218860058937684,
+      0.01437504492201538,
+      0.2515632861352692,
+      1.142816071300223
+    ],
+    "worse_tail": "207/1250",
+    "better_tail": "-371/80000",
+    "tail_sum_check": "13913/80000"
+  },
+  "GRPO": {
+    "mean_advantage": "303/4000",
+    "mean_advantage_pp": 7.575,
+    "median_base": "411/1000",
+    "median_pesto": "47/100",
+    "median_advantage": "59/1000",
+    "median_advantage_pp": 5.9,
+    "rank_contributions": [
+      {
+        "rank_worst_first": 0,
+        "base": "29/250",
+        "pesto": "211/500",
+        "contrib": "153/4000",
+        "contrib_pp": 3.825
+      },
+      {
+        "rank_worst_first": 1,
+        "base": "181/500",
+        "pesto": "53/125",
+        "contrib": "31/4000",
+        "contrib_pp": 0.775
+      },
+      {
+        "rank_worst_first": 2,
+        "base": "91/250",
+        "pesto": "11/25",
+        "contrib": "19/2000",
+        "contrib_pp": 0.95
+      },
+      {
+        "rank_worst_first": 3,
+        "base": "203/500",
+        "pesto": "233/500",
+        "contrib": "3/400",
+        "contrib_pp": 0.75
+      },
+      {
+        "rank_worst_first": 4,
+        "base": "52/125",
+        "pesto": "237/500",
+        "contrib": "29/4000",
+        "contrib_pp": 0.725
+      },
+      {
+        "rank_worst_first": 5,
+        "base": "223/500",
+        "pesto": "119/250",
+        "contrib": "3/800",
+        "contrib_pp": 0.375
+      },
+      {
+        "rank_worst_first": 6,
+        "base": "59/125",
+        "pesto": "239/500",
+        "contrib": "3/4000",
+        "contrib_pp": 0.075
+      },
+      {
+        "rank_worst_first": 7,
+        "base": "119/250",
+        "pesto": "121/250",
+        "contrib": "1/1000",
+        "contrib_pp": 0.1
+      }
+    ],
+    "rank_contributions_pct_of_total": [
+      50.495049504950494,
+      10.231023102310232,
+      12.541254125412541,
+      9.900990099009901,
+      9.570957095709572,
+      4.9504950495049505,
+      0.9900990099009901,
+      1.3201320132013201
+    ],
+    "worse_tail": "67/2000",
+    "better_tail": "-67/4000",
+    "tail_sum_check": "303/4000"
+  },
+  "GRPO_delete_replace_B7": {
+    "delete_B7_advantage": "33/875",
+    "replace_B7_advantage": "9/200",
+    "delete_B7_advantage_pp": 3.7714285714285714,
+    "replace_B7_by_36.2_advantage_pp": 4.5,
+    "base_mean_after_delete": "1471/3500",
+    "base_mean_after_replace": "413/1000"
+  }
+}

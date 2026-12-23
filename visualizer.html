@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 28'%3E%3Cpath d='M3 9 14 17 30 20' stroke='%23a54622' stroke-width='4' fill='none'/%3E%3Cpath d='M3 23 14 11 30 4' stroke='%23007365' stroke-width='4' fill='none'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proposal visualizer · PESTO Best@k</title>
+<meta name="description" content="A reconstruction of Figure 8 in Qu et al. (2026) and a test of what changes when individual proposals are removed from the 32 published scores.">
+<style>
+:root {
+  --ink:#192a32; --muted:#51616a; --rule:#d3dcd9; --paper:#fdfdfa;
+  --pesto:#007365; --base:#a54622; --wash:#edf5f1; --hover:#e1eee9;
+  --serif:Georgia, "Times New Roman", serif;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  color:var(--ink); background:var(--paper); line-height:1.55;
+  font-variant-numeric:tabular-nums;
+}
+* { box-sizing:border-box }
+body, figure, h1, h2, h3, p { margin:0 }
+.wrap { width:min(1040px, 91%); margin:auto }
+a { color:var(--pesto); text-underline-offset:.2em; text-decoration-thickness:1px }
+a:hover { text-decoration-thickness:2px }
+:focus-visible { outline:3px solid #185cba; outline-offset:3px }
+.skip { position:absolute; top:-8rem; left:1rem; padding:.7rem; background:white }
+.skip:focus { top:.5rem }
+header { border-bottom:1px solid var(--rule) }
+.mast, nav, .brand, .row, .legend, .endpoints, footer, .directions, .examples, .links, .budget, .readout #result {
+  display:flex; align-items:center; justify-content:space-between; gap:1rem
+}
+.mast { min-height:68px }
+.brand { gap:.45rem; color:var(--ink); letter-spacing:.02em; font-weight:740; font-size:1.1rem }
+.brand svg { margin-right:.25rem }
+.brand span { font-weight:450; color:var(--muted); letter-spacing:0 }
+.mast a, .examples a { text-decoration:none }
+nav { gap:2rem; align-self:stretch }
+nav a { display:flex; align-items:center; gap:.3em; font-size:.96rem; font-weight:600; color:var(--muted); border-bottom:3px solid transparent; padding-top:3px }
+nav [aria-current], nav a:hover { color:var(--pesto); border-color:currentColor }
+.intro { padding:clamp(2rem,4vw,3.8rem) 0 2.2rem }
+.eyebrow { color:var(--pesto); font-size:.8rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; margin-bottom:.75rem }
+h1, h2 { font-family:var(--serif); font-weight:500; text-wrap:balance }
+h1 { font-size:clamp(2.35rem,4.5vw,3.65rem); line-height:1.09; letter-spacing:-.04em }
+h2 { font-size:clamp(1.7rem,2.7vw,2.08rem); line-height:1.18; letter-spacing:-.027em }
+h3 { margin:1.6rem 0 .45rem; font-size:1.2rem }
+.intro p:not(.eyebrow,.lead) { margin-top:.85rem; max-width:860px; color:var(--muted) }
+.intro .lead { margin-top:.85rem; max-width:860px; font-size:clamp(1.16rem,1.9vw,1.35rem); line-height:1.46; color:var(--ink); text-wrap:pretty }
+p { text-wrap:pretty }
+p+p, .row+p { margin-top:.8rem }
+.figure, .story { border-top:1px solid var(--rule); padding:2rem 0 2.5rem }
+.figure>p { max-width:880px }
+.row { flex-wrap:wrap }
+.legend { justify-content:flex-start; font-size:.94rem; font-weight:650; gap:1.4rem }
+.base { color:var(--base) }
+.pesto { color:var(--pesto) }
+.legend span::before { content:""; display:inline-block; width:.62em; height:.62em; margin-right:.45rem; background:currentColor; vertical-align:.05em }
+.legend .base::before { border-radius:50% }
+.duo { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(1.5rem,4vw,3.5rem) }
+.charts, .compare { margin:1.7rem 0 .75rem }
+figcaption, .note, .axis, .directions, footer, #availability, .strips { font-size:.91rem; color:var(--muted) }
+figcaption strong, .smalltitle { font:650 1.18rem/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif; color:var(--ink); margin-right:.45rem; letter-spacing:0 }
+.plot, .strips svg { display:block; width:100%; overflow:visible }
+.plot { margin-top:.4rem }
+.plot text { fill:var(--muted); font-size:13px }
+.grid { stroke:var(--rule); stroke-width:1; fill:none }
+.plot polyline { stroke:currentColor; stroke-width:2.6; stroke-linejoin:round; fill:none }
+.plot circle, .plot rect:not([class]), .strips circle { fill:currentColor; stroke:var(--paper); stroke-width:1.4 }
+.axis { text-align:center; font-size:.85rem }
+.endpoints { flex-wrap:wrap; gap:.5rem; border-block:1px solid var(--rule); padding:.72rem .2rem; margin:.9rem 0 .4rem; font-size:.93rem }
+.endpoints b { color:var(--pesto); margin-left:.3em }
+.note { line-height:1.55 }
+details { border-bottom:1px solid var(--rule) }
+details[open] { padding-bottom:1.2rem }
+details:first-of-type { margin-top:.8rem }
+.figure>details, .story details:last-child { border-bottom:0 }
+summary { color:var(--pesto); cursor:pointer; padding:.8rem .12rem; font-weight:600 }
+summary:hover { text-decoration:underline; text-underline-offset:.2em }
+.story { display:grid; grid-template-columns:minmax(0, 29fr) minmax(0, 67fr); gap:4%; padding:2.6rem 0 }
+.story>div:first-child a { display:inline-block; margin-top:1.3rem; font-weight:600 }
+.story>div:last-child { font-size:1.06rem; line-height:1.65 }
+.action { background:var(--pesto); color:white; padding:.62rem 1rem; border-radius:5px; text-decoration:none }
+.action span { margin-left:.5rem }
+.action:hover { background:#005948 }
+table { width:100%; border-collapse:collapse; font-size:.95rem; line-height:1.45; margin:.85rem 0 1.3rem; text-align:right }
+caption { text-align:left; font-weight:650; margin-bottom:.55rem }
+th, td { padding:.48rem .6rem; border-bottom:1px solid var(--rule) }
+thead th { background:var(--wash); color:#364f50; font-size:.9em }
+tbody th { font-weight:500 }
+th:first-child { text-align:left }
+tbody tr:hover { background:var(--wash) }
+.scenario { margin:1.5rem 0 }
+.scenario td { white-space:nowrap; padding-left:.2rem }
+.scenario .base { font-weight:750 }
+.narrow { gap:1rem }
+.narrow table { font-size:.88rem }
+.narrow thead th:last-child { overflow-wrap:anywhere }
+.narrow th,.narrow td { padding:.45rem .25rem }
+.links, .examples { flex-wrap:wrap; gap:.65rem 1.4rem; justify-content:flex-start; margin:1.3rem 0 .2rem; font-size:.95rem }
+footer { border-top:1px solid var(--rule); padding:1.5rem 0 2.5rem; flex-wrap:wrap }
+.byline { width:100%; display:grid; grid-template-columns:1fr auto; align-items:baseline; gap:.45rem 1rem; border-top:1px solid var(--rule); padding-top:1rem }
+.byline strong { color:var(--ink); font-weight:650 }
+.byline details { display:contents }
+.byline details:first-of-type { margin:0 }
+.byline summary { padding:.2rem 0; white-space:nowrap }
+.byline details>div { grid-column:1/-1; max-width:76ch; margin-top:.4rem }
+.byline details:not([open])>div { display:none }
+@media (max-width:760px) {
+  .byline { grid-template-columns:minmax(0,1fr) }
+  .byline summary { width:fit-content }
+}
+.compact { padding:2rem 0 1.5rem }
+.compact h1 { font-size:clamp(2.1rem, 3.8vw, 3rem) }
+.controls { display:grid; grid-template-columns:auto minmax(0,1fr) minmax(0,1fr) auto; align-items:end; gap:1.2rem; border-block:1px solid var(--rule); padding:1.1rem 0 }
+select, input, button { font:inherit; accent-color:var(--pesto); cursor:pointer; color:inherit }
+fieldset, legend { margin:0; border:0; padding:0; min-width:0 }
+select, .reset, .switch { display:block; border:1px solid #9daea9; background:white; border-radius:5px; font-size:.97rem; margin-top:.4rem; font-weight:450; height:44px }
+select { width:100%; text-overflow:ellipsis; padding:.35rem }
+.controls>label, legend, .budget label { font-size:.9rem; font-weight:650 }
+.switch { display:flex; align-items:stretch; border:0; gap:2px }
+.switch label { flex:1; display:flex; align-items:center; justify-content:center; padding:0 .9rem; cursor:pointer; border:1px solid #9daea9; border-radius:4px; font-weight:600 }
+.switch label:has(:checked) { color:white; background:var(--pesto); border-color:var(--pesto) }
+.switch label:has(:focus-visible) { outline:3px solid #185cba; outline-offset:3px }
+.switch input { position:absolute; width:1px; height:1px; opacity:0 }
+.reset { padding:0 1rem; font-weight:600; color:var(--pesto) }
+.budget { justify-content:flex-start; margin:1rem 0; gap:.9rem }
+#k { min-width:4rem; width:30%; margin:0; height:32px }
+#count { font-weight:700; color:var(--pesto); white-space:nowrap }
+.guide { fill:var(--hover) }
+.hit { fill:transparent; cursor:pointer }
+.compare { margin:1.25rem 0 1rem }
+.compare .legend { justify-content:center; margin-top:.5rem }
+.bars { display:grid; margin-top:.6rem; gap:1px }
+.bars button { display:grid; grid-template-columns:3rem 1fr 6rem; gap:.3rem; align-items:center; border:0; background:transparent; text-align:left; border-radius:3px; padding:.33rem .45rem; min-height:32px; font-size:.92rem }
+.bars b { text-align:right; font-weight:500 }
+.bars [aria-pressed=true] { background:var(--wash); box-shadow:inset 3px 0 var(--pesto) }
+.bars [aria-pressed=true] b { font-weight:750 }
+.bars button:disabled { color:var(--muted); cursor:default }
+.bars button:hover:enabled, .reset:hover, .examples a:hover { background:var(--hover) }
+.track { position:relative; height:100% }
+.track::before { content:""; position:absolute; left:50%; top:-.4rem; bottom:-.4rem; border-left:1px solid #95a5a3 }
+.track i { display:block; position:absolute; top:calc(50% - 5px); height:10px; min-width:2px; background:currentColor }
+.track i.pesto { left:50% }
+.track i.base { right:50% }
+button:disabled .track i { display:none }
+.directions { font-size:.83rem }
+.compare .directions { margin:.35rem 0 0 }
+.readout { background:var(--wash); padding:1rem 1.2rem; border-radius:5px }
+.readout #result { flex-wrap:wrap; gap:.3rem 1rem; margin-bottom:.25rem }
+.readout strong { font-size:1.15rem }
+.examples { gap:.6rem; margin:1.1rem 0 1.5rem }
+.examples strong { margin-right:.35rem }
+.examples a { border:1px solid var(--rule); padding:.3rem .62rem; border-radius:4px; font-size:.92rem; font-weight:600 }
+.proposals td:nth-child(2) { text-align:left; overflow-wrap:anywhere }
+mark { background:#fce5d8; color:#822f10; font-weight:700; padding:.1rem .15rem }
+.strips { margin:1rem 0 }
+.matrix { overflow-x:auto; margin:1rem .25rem }
+.matrix table { font-size:.9rem }
+.matrix th:first-child { position:sticky; left:0; background:var(--wash) }
+#tool { padding-bottom:2.3rem }
+#tool>details:last-child { border-bottom:0 }
+@media (max-width:970px) {
+  .narrow { grid-template-columns:1fr }
+  .endpoints { font-size:.86rem }
+  .controls { gap:.8rem }
+}
+@media (max-width:800px) {
+  .story, .duo { grid-template-columns:minmax(0,1fr); gap:1.6rem }
+  .story { gap:1.2rem; padding:2rem 0 }
+  .story>div:first-child a { margin-top:.8rem }
+  .story>div:last-child { font-size:1rem }
+  figure { width:100%; max-width:560px; margin:auto }
+  .controls { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .controls fieldset { grid-column:1; grid-row:1 }
+  .reset { z-index:1; grid-row:1; grid-column:2; justify-self:end }
+  .budget { flex-wrap:wrap; gap:.6rem }
+  #k { flex:auto }
+  #availability { width:100% }
+  .switch label { padding:0 .5rem }
+  .narrow { gap:.25rem }
+  .compare { gap:1.6rem }
+}
+@media (max-width:600px) {
+  .mast { min-height:58px; gap:.5rem }
+  .brand { font-size:1rem; gap:.3rem }
+  .brand svg { width:27px }
+  nav { gap:1rem }
+  nav a { font-size:.9rem }
+  .paper { display:none }
+  .row { align-items:flex-start; flex-direction:column; gap:.6rem }
+  .intro { padding:1.65rem 0 }
+  .figure { padding:1.5rem 0 }
+  .eyebrow { font-size:.71rem }
+  .plot text { font-size:16px }
+  figcaption strong { display:block }
+  .endpoints { gap:.3rem; font-size:.83rem }
+  .endpoints b { display:block; margin:0; font-size:1rem }
+  .endpoints span:last-child { text-align:right }
+  .controls>label { font-size:.81rem }
+  .controls fieldset { grid-column:1; justify-self:start }
+  .switch label { padding:0 .9rem }
+  .reset { padding:0 .55rem }
+  .readout { padding:.8rem }
+  .readout span { font-size:.94rem }
+  table, .narrow table { font-size:clamp(.76rem,3.5vw,.9rem) }
+  th,td,.narrow th,.narrow td { padding:.48rem .24rem }
+  .scenario th:first-child { overflow-wrap:anywhere }
+  .matrix th,.matrix td { padding:.48rem .55rem }
+  .examples strong { width:100% }
+  .examples a { font-size:.85rem }
+  .bars button { min-height:38px }
+  .story>div:first-child a { font-size:.96rem }
+}
+@media (max-width:370px) {
+  .brand svg { display:none }
+  .switch label { padding:0 .55rem }
+  nav { gap:.65rem }
+  .bars button { font-size:.84rem }
+  .readout strong { font-size:1rem }
+}
+@media print {
+  header, footer, .skip, .action, .examples, .reset, .hit { display:none !important }
+  .wrap { width:100% }
+  .intro, .story, .figure { padding:1rem 0 }
+  .story { display:block }
+  .story h2 { margin-bottom:.6rem }
+  .charts { grid-template-columns:repeat(2, minmax(0,1fr)) }
+  figure, table, .readout { break-inside:avoid }
+  body { font-size:10pt; print-color-adjust:exact }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap mast">
+    <a class="brand" href="index.html" aria-label="PESTO Best at k findings">
+      <svg viewBox="0 0 34 28" width="34" height="28" aria-hidden="true">
+        <path d="M3 9 14 17 30 20" fill="none" stroke="var(--base)" stroke-width="2.5"/>
+        <circle cx="3" cy="9" r="3" fill="var(--base)"/><circle cx="30" cy="20" r="3" fill="var(--base)"/>
+        <path d="M3 23 14 11 30 4" fill="none" stroke="var(--pesto)" stroke-width="2.5"/>
+        <path fill="var(--pesto)" d="M0 20h6v6H0zM27 1h6v6h-6z"/>
+      </svg>
+      PESTO <span>Best@k</span>
+    </a>
+    <nav aria-label="Main"><a  href="index.html">Findings</a>
+      <a aria-current="page" href="visualizer.html">Visualizer</a>
+      <a class="paper" href="https://arxiv.org/abs/2612.15445v1">Paper <span aria-hidden="true">↗</span></a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+<div class="intro compact">
+  <h1>Proposal visualizer</h1>
+  <p>For each adviser, average the best score across every group of <i>k</i> proposals. Remove up to one proposal from each side to see how that average changes. The 32 scores come from Qu et al. (2026).</p>
+</div>
+<noscript><p>Enable JavaScript to change the pools. The <a href="index.html">findings</a> include the original charts, tables and removal results.</p></noscript>
+<section id="tool" hidden aria-label="Compare the advisers">
+  <div class="controls">
+    <fieldset><legend>Task</legend><div class="switch">
+      <label><input type="radio" name="task" value="nanoGPT" checked>nanoGPT</label>
+      <label><input type="radio" name="task" value="GRPO">GRPO</label>
+    </div></fieldset>
+    <label>Remove from Base<select id="b"></select></label>
+    <label>Remove from PESTO<select id="p"></select></label>
+    <button class="reset" id="reset">Reset</button>
+  </div>
+  <div class="budget">
+    <label for="k">Tries per adviser</label>
+    <input id="k" type="range" min="1" max="8" value="3">
+    <output id="count" for="k"></output>
+    <span id="availability"></span>
+  </div>
+  <div class="readout" role="status" aria-atomic="true">
+    <div id="result"></div><div class="note" id="explain"></div>
+  </div>
+  <div class="duo compare">
+    <figure>
+      <figcaption id="metric"></figcaption>
+      <svg id="plot" class="plot" viewBox="0 0 442 234" role="img" aria-labelledby="metric result"></svg>
+      <div class="axis">Proposals tried (k)</div>
+      <div class="legend"><span class="base">Base</span><span class="pesto">PESTO</span></div>
+    </figure>
+    <div>
+      <h2 class="smalltitle" id="gap-label"></h2>
+      <div class="note">Select a row to inspect that budget.</div>
+      <div class="bars" id="bars" role="group" aria-labelledby="gap-label"></div>
+      <div class="directions"><span>← Base leads</span><span>PESTO leads →</span></div>
+    </div>
+  </div>
+  <div class="examples"><strong>Try an example</strong>
+    <a href="?task=nanoGPT&amp;k=3&amp;b=1&amp;p=7">B1 + P7</a>
+    <a href="?task=nanoGPT&amp;k=3&amp;b=5&amp;p=7">B5 + P7</a>
+    <a href="?task=nanoGPT&amp;k=3&amp;b=6&amp;p=7">B6 + P7</a>
+    <a href="?task=GRPO&amp;k=7&amp;p=4">GRPO without P4</a>
+    <a href="?task=GRPO&amp;k=1&amp;b=7">GRPO without B7</a>
+  </div>
+  <details>
+    <summary>Scores and gaps at every available budget</summary>
+    <div id="scores"></div>
+    <p class="note">Each group of <i>k</i> proposals is equally likely. The table averages the best score in each group and rounds each value separately. Positive gaps favor PESTO. Accuracy gaps use percentage points (pp).</p>
+  </details>
+  <details>
+    <summary>Proposal names and published scores</summary>
+    <p class="note">IDs belong to a single adviser and task. Matching numbers do not indicate paired experiments. A highlighted row marks an excluded proposal.</p>
+    <div class="duo" id="ledger"></div>
+    <a href="data/ledger.csv" download>Download the 32 published scores (CSV)</a>
+  </details>
+  <details>
+    <summary>All removals at the selected budget</summary>
+    <div id="omissions"></div>
+  </details>
+</section>
+<section class="story">
+  <h2>Reading the result</h2>
+  <div>
+    <p>PESTO leads on both original curves and after every single removal (224 of 224 comparisons). Of 896 comparisons with one removal per side, 893 favor PESTO. All three reversals occur at three tries on nanoGPT. <a href="index.html#reversals">Why these three?</a></p>
+    <p>These are expectations over fixed proposals. A higher chance of winning a given matchup can coexist with a worse average score. The four pools cannot measure uncertainty across new runs.</p>
+    <details>
+      <summary>Original pools · how often PESTO wins</summary>
+      <p>Count every pair of equally sized groups. Groups overlap across pairs.</p>
+      <div class="duo narrow"><table class=""><caption>nanoGPT</caption><thead><tr><th scope="col">k</th><th scope="col">Wins</th><th scope="col">Ties</th><th scope="col">Losses</th><th scope="col">Pairs</th></tr></thead><tbody><tr><th scope="row">1</th><td>41</td><td>0</td><td>23</td><td>64</td></tr>
+<tr><th scope="row">2</th><td>499</td><td>0</td><td>285</td><td>784</td></tr>
+<tr><th scope="row">3</th><td>2256</td><td>0</td><td>880</td><td>3136</td></tr>
+<tr><th scope="row">4</th><td>4005</td><td>0</td><td>895</td><td>4900</td></tr>
+<tr><th scope="row">5</th><td>2830</td><td>0</td><td>306</td><td>3136</td></tr>
+<tr><th scope="row">6</th><td>757</td><td>0</td><td>27</td><td>784</td></tr>
+<tr><th scope="row">7</th><td>64</td><td>0</td><td>0</td><td>64</td></tr>
+<tr><th scope="row">8</th><td>1</td><td>0</td><td>0</td><td>1</td></tr></tbody></table> <table class=""><caption>GRPO</caption><thead><tr><th scope="col">k</th><th scope="col">Wins</th><th scope="col">Ties</th><th scope="col">Losses</th><th scope="col">Pairs</th></tr></thead><tbody><tr><th scope="row">1</th><td>51</td><td>1</td><td>12</td><td>64</td></tr>
+<tr><th scope="row">2</th><td>628</td><td>35</td><td>121</td><td>784</td></tr>
+<tr><th scope="row">3</th><td>2646</td><td>210</td><td>280</td><td>3136</td></tr>
+<tr><th scope="row">4</th><td>4355</td><td>350</td><td>195</td><td>4900</td></tr>
+<tr><th scope="row">5</th><td>2926</td><td>175</td><td>35</td><td>3136</td></tr>
+<tr><th scope="row">6</th><td>763</td><td>21</td><td>0</td><td>784</td></tr>
+<tr><th scope="row">7</th><td>64</td><td>0</td><td>0</td><td>64</td></tr>
+<tr><th scope="row">8</th><td>1</td><td>0</td><td>0</td><td>1</td></tr></tbody></table></div>
+    </details>
+    <details>
+      <summary>Original pools · where the mean gap comes from</summary>
+      <p>Rank 1 is the weakest. Each contribution is the signed gap at that rank divided by eight. Ranks describe the distributions without pairing proposals.</p>
+      <div class="duo narrow"><table class=""><caption>nanoGPT</caption><thead><tr><th scope="col">Rank</th><th scope="col">Base</th><th scope="col">PESTO</th><th scope="col">Contribution (loss)</th></tr></thead><tbody><tr><th scope="row">1</th><td>4.0317</td><td>3.3374</td><td>+0.086788</td></tr>
+<tr><th scope="row">2</th><td>3.8230</td><td>3.2735</td><td>+0.068688</td></tr>
+<tr><th scope="row">3</th><td>3.3712</td><td>3.2692</td><td>+0.012750</td></tr>
+<tr><th scope="row">4</th><td>3.2991</td><td>3.2683</td><td>+0.003850</td></tr>
+<tr><th scope="row">5</th><td>3.2582</td><td>3.2631</td><td>−0.000613</td></tr>
+<tr><th scope="row">6</th><td>3.2543</td><td>3.2541</td><td>+0.000025</td></tr>
+<tr><th scope="row">7</th><td>3.2537</td><td>3.2502</td><td>+0.000438</td></tr>
+<tr><th scope="row">8</th><td>3.2532</td><td>3.2373</td><td>+0.001988</td></tr></tbody></table> <table class=""><caption>GRPO</caption><thead><tr><th scope="col">Rank</th><th scope="col">Base</th><th scope="col">PESTO</th><th scope="col">Contribution (pp)</th></tr></thead><tbody><tr><th scope="row">1</th><td>11.6%</td><td>42.2%</td><td>+3.825</td></tr>
+<tr><th scope="row">2</th><td>36.2%</td><td>42.4%</td><td>+0.775</td></tr>
+<tr><th scope="row">3</th><td>36.4%</td><td>44.0%</td><td>+0.950</td></tr>
+<tr><th scope="row">4</th><td>40.6%</td><td>46.6%</td><td>+0.750</td></tr>
+<tr><th scope="row">5</th><td>41.6%</td><td>47.4%</td><td>+0.725</td></tr>
+<tr><th scope="row">6</th><td>44.6%</td><td>47.6%</td><td>+0.375</td></tr>
+<tr><th scope="row">7</th><td>47.2%</td><td>47.8%</td><td>+0.075</td></tr>
+<tr><th scope="row">8</th><td>47.6%</td><td>48.4%</td><td>+0.100</td></tr></tbody></table></div>
+    </details>
+    <details>
+      <summary>GRPO · deleting or replacing B7</summary>
+      <p>B7 scored 11.6%. Giving it the next-lowest score is hypothetical and affects only the mean. Removing it also changes the groups available at higher budgets.</p>
+      <table class="scenario"><caption>GRPO at k = 1 · PESTO mean stays at 45.800%</caption><thead><tr><th scope="col">Base pool</th><th scope="col">Base mean</th><th scope="col">Gap (pp)</th></tr></thead><tbody><tr><th scope="row">All eight</th><td>38.225%</td><td>+7.575</td></tr>
+<tr><th scope="row">Remove B7 · seven</th><td>42.029%</td><td>+3.771</td></tr>
+<tr><th scope="row">Set B7 to 36.2% · eight</th><td>41.300%</td><td>+4.500</td></tr></tbody></table>
+    </details>
+    <details>
+      <summary>GRPO · removing P4 at different budgets</summary>
+      <table class="scenario"><caption>GRPO · full pools and three ways to compare without P4</caption><thead><tr><th scope="col">Proposals tried</th><th scope="col">Base</th><th scope="col">PESTO</th><th scope="col">Gap (pp)</th></tr></thead><tbody><tr><th scope="row">Full pools · 8 each</th><td>47.600%</td><td>48.400%</td><td>+0.800</td></tr>
+<tr><th scope="row">Drop P4 · Base tries 8, PESTO 7</th><td>47.600%</td><td>47.800%</td><td>+0.200</td></tr>
+<tr><th scope="row">Drop P4 · 7 each</th><td>47.550%</td><td>47.800%</td><td>+0.250</td></tr>
+<tr><th scope="row">Drop P4 and B7 · 7 each</th><td>47.600%</td><td>47.800%</td><td>+0.200</td></tr></tbody></table>
+      <p>Only the second row uses unequal budgets. It compares the best remaining scores and falls outside the removal counts.</p>
+    </details>
+  </div>
+</section>
+<script id="data" type="application/json">{"scale":8400000,"counts":{"7":[7,21,35,35,21,7,1],"8":[8,28,56,70,56,28,8,1]},"nanoGPT":{"curves":{"Base":[28921620,27618480,27372510,27337308,27329580,27328110,27327405,27326880],"PESTO":[27460755,27330600,27289500,27260544,27238815,27221580,27206865,27193320],"B0":[29148840,27714480,27398088,27345336,27331080,27328200,27326880],"P0":[27455520,27314520,27274488,27246600,27225840,27208800,27193320],"B1":[28215240,27419560,27344280,27330336,27328320,27327480,27326880],"P1":[27378840,27314520,27274488,27246600,27225840,27208800,27193320],"B2":[29148120,27713280,27396648,27343896,27329880,27327480,27326880],"P2":[27460680,27316240,27274488,27246600,27225840,27208800,27193320],"B3":[29143440,27707040,27391032,27340152,27328320,27327480,27326880],"P3":[27483480,27345400,27300768,27265848,27237240,27213480,27193320],"B4":[29149440,27715680,27399888,27347736,27334080,27331800,27331080],"P4":[27461760,27316960,27274704,27246600,27225840,27208800,27193320],"B5":[29007840,27600280,27344280,27330336,27328320,27327480,27326880],"P5":[27478800,27337600,27291408,27256488,27229440,27208800,27193320],"B6":[28465680,27419560,27344280,27330336,27328320,27327480,27326880],"P6":[27468000,27323200,27278448,27247848,27225840,27208800,27193320],"B7":[29094360,27657960,27361584,27330336,27328320,27327480,27326880],"P7":[27498960,27376360,27347208,27327768,27314640,27306360,27301680]},"scores":{"Base":[["Adaptive per-layer gradient clipping",32537],["Stochastic depth for residual branches",40317],["Depth-dependent learning rates",32543],["Layer-wise learning-rate decay",32582],["Adaptive block-wise gradient normalization",32532],["Per-layer RMS gradient scaling",33712],["Learnable backward-only gradient scaling",38230],["Adaptive residual scaling",32991]],"PESTO":[["Progressive context-length curriculum",32735],["Self-conditioned attention dropout",33374],["Progressive skip/residual scaling",32692],["Learnable residual gates",32502],["Layer-wise stochastic depth",32683],["Inverse-depth learning-rate scaling",32541],["Layer-dependent attention dropout",32631],["Fixed-base RoPE",32373]]}},"GRPO":{"curves":{"Base":[3210900,3709800,3842100,3915600,3957900,3982200,3994200,3998400],"PESTO":[3847200,3970200,4016400,4034640,4044600,4052400,4059300,4065600],"B0":[3134400,3675200,3825120,3914400,3966400,3993600,3998400],"P0":[3888000,3996800,4028160,4041120,4050400,4058400,4065600],"B1":[3235200,3769600,3885600,3945600,3978400,3993600,3998400],"P1":[3828000,3960000,4016160,4039200,4050400,4058400,4065600],"B2":[3170400,3723200,3868320,3943200,3978400,3993600,3998400],"P2":[3890400,3996800,4028160,4041120,4050400,4058400,4065600],"B3":[3098400,3613600,3748320,3832800,3890400,3933600,3964800],"P3":[3837600,3969600,4021920,4041120,4050400,4058400,4065600],"B4":[3103200,3623200,3762720,3852000,3914400,3962400,3998400],"P4":[3816000,3938400,3986880,4003680,4009600,4012800,4015200],"B5":[3182400,3735200,3875520,3945600,3978400,3993600,3998400],"P5":[3823200,3952800,4008480,4032480,4045600,4056000,4065600],"B6":[3232800,3768800,3885600,3945600,3978400,3993600,3998400],"P6":[3825600,3956800,4013280,4037280,4049600,4058400,4065600],"B7":[3530400,3769600,3885600,3945600,3978400,3993600,3998400],"P7":[3868800,3990400,4028160,4041120,4050400,4058400,4065600]},"scores":{"Base":[["Inverse-square-root length advantage",4460],["Length-normalized group reward",3620],["Median-relative length scaling",4160],["Answer-correctness-conditional proximal regularization",4760],["Entropy regularization for uniform failures",4720],["Length-normalized correctness reward",4060],["Square-root length-normalized reward",3640],["Linear token-efficiency penalty",1160]],"PESTO":[["Length-penalized reward shaping",4240],["Variance-normalized policy contribution",4740],["Think-verify reward shaping",4220],["Length-normalized entropy regularization",4660],["Length-normalized reward before advantage calculation",4840],["Entropy bonus with temperature annealing",4780],["Length-aware tie-breaking and advantage scaling",4760],["Step-weighted policy gradient",4400]]}}}</script>
+<script>
+(() => {
+  "use strict";
+  const get = id => document.getElementById(id);
+  const data = JSON.parse(get("data").textContent);
+  const {scale, counts} = data;
+  const ids = Array.from({length: 8}, (_, i) => i);
+  const base = get("b"), pesto = get("p"), budget = get("k");
+  const tasks = document.querySelectorAll('input[name="task"]');
+  let task, loss, curves, scores;
+
+  // Integers share a denominator across full and reduced pools. Keep the
+  // signed difference exact until the last step, then round halves away from zero.
+  function decimal(n, d, places) {
+    const scaled = Math.abs(n) * 10 ** places;
+    const q = Math.floor(scaled / d) + (2 * (scaled % d) >= d ? 1 : 0);
+    const s = String(q).padStart(places + 1, "0");
+    return (n < 0 ? "−" : "") + s.slice(0, -places) + "." + s.slice(-places);
+  }
+  const raw = v => loss ? decimal(v, scale, 6) : decimal(v * 100, scale, 3) + "%";
+  const gap = (b, p) => loss ? b - p : p - b;
+  const diff = (g, d = scale) => (g > 0 ? "+" : "") + decimal(g * (loss ? 1 : 100), d, loss ? 6 : 3);
+  const unit = () => loss ? "loss" : "pp";
+  const printed = n => loss ? decimal(n, 10000, 4) : decimal(n, 100, 1) + "%";
+  const esc = text => text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+
+  function setTask(name, b, p) {
+    task = name === "GRPO" ? name : "nanoGPT";
+    loss = task === "nanoGPT";
+    ({curves, scores} = data[task]);
+    tasks.forEach(r => r.checked = r.value === task);
+    for (const [select, side, choice] of [[base, "Base", b], [pesto, "PESTO", p]]) {
+      select.replaceChildren(new Option("None · keep all 8", side));
+      scores[side].forEach(([name, value], i) => {
+        const id = side[0] + i;
+        const option = new Option(id + " · " + printed(value), id);
+        option.title = name;
+        select.add(option);
+      });
+      if (/^[0-7]$/.test(choice)) select.value = side[0] + choice;
+    }
+  }
+
+  function table(title, header, rows, cls = "") {
+    return '<table class="' + cls + '"><caption>' + title + '</caption><thead><tr>' +
+      header.map(h => '<th scope="col">' + h + '</th>').join("") + '</tr></thead><tbody>' +
+      rows.map(([first, ...rest]) => '<tr><th scope="row">' + first + '</th>' +
+        rest.map(v => '<td>' + v + '</td>').join("") + '</tr>').join("") + '</tbody></table>';
+  }
+
+  function graph(b, p, k) {
+    const n = Math.min(b.length, p.length);
+    const x = i => 47 + i * 54;
+    const ticks = loss ? [3.45, 3.40, 3.35, 3.30, 3.25] : [48, 46, 44, 42, 40, 38];
+    const y = v => 193 - 176 * (loss ? (v - 3.22) / 0.26 : (v - 36) / 13);
+    const cy = v => y(v / scale * (loss ? 1 : 100));
+    let svg = '<rect class="guide" x="' + (x(k-1)-15) + '" width="30" y="7" height="219" rx="4"/>';
+    for (const tick of ticks) {
+      svg += '<path class="grid" d="M47 ' + y(tick) + 'H425"/><text x="36" y="' +
+        (y(tick)+4) + '" text-anchor="end">' + (loss ? tick.toFixed(2) : tick+"%") + '</text>';
+    }
+    ids.forEach(i => {
+      svg += '<text x="' + x(i) + '" y="218" text-anchor="middle">' + (i<n ? i+1 : "–") + '</text>';
+    });
+    for (const [label, values] of [["base", b], ["pesto", p]]) {
+      const points = values.slice(0, n).map((v, i) => x(i) + "," + cy(v));
+      svg += '<g class="' + label + '"><polyline points="' + points.join(" ") + '"/>';
+      values.slice(0, n).forEach((v, i) => {
+        const r = i+1 === k ? 6 : 4;
+        svg += label === "base" ?
+          '<circle cx="' + x(i) + '" cy="' + cy(v) + '" r="' + r + '"/>' :
+          '<rect x="' + (x(i)-r) + '" y="' + (cy(v)-r) + '" width="' + 2*r + '" height="' + 2*r + '"/>';
+      });
+      svg += '</g>';
+    }
+    for (let i=0; i<n; i++) {
+      svg += '<rect class="hit" data-budget="' + (i+1) + '" x="' + (x(i)-26) + '" width="52" height="232"/>';
+    }
+    get("plot").innerHTML = svg;
+    get("metric").innerHTML = "<strong>" + task + "</strong> " +
+      (loss ? "Validation loss · lower is better" : "MATH accuracy · higher is better");
+  }
+
+  // Keep the row buttons alive so selecting a budget preserves keyboard focus.
+  ids.forEach(i => {
+    const button = document.createElement("button");
+    button.addEventListener("click", () => { budget.value = i+1; render(); });
+    get("bars").append(button);
+  });
+  function bars(gaps, k) {
+    const max = Math.max(...gaps.map(Math.abs));
+    get("gap-label").textContent = "PESTO advantage (" + unit() + ")";
+    [...get("bars").children].forEach((btn, i) => {
+      const value = gaps[i], available = value !== undefined;
+      btn.disabled = !available;
+      btn.setAttribute("aria-pressed", i + 1 === k);
+      const width = available ? 50 * Math.abs(value) / max : 0;
+      const label = available ? diff(value) : "Unavailable";
+      const cls = value < 0 ? "base" : "pesto";
+      btn.setAttribute("aria-label", "k = " + (i+1) + ", " + label + (available ? " " + unit() : ""));
+      btn.innerHTML = '<span>k = ' + (i+1) + '</span><span class="track"><i class="' + cls +
+        '" style="width:' + width + '%"></i></span><b>' + label + '</b>';
+    });
+  }
+
+  function ledger(side, chosen) {
+    const rows = scores[side].map(([name, v], i) => {
+      const id = side[0] + i;
+      const first = id === chosen ? '<mark>' + id + ' <span>out</span></mark>' : id;
+      return [first, esc(name), printed(v)];
+    });
+    return table(task + " · " + side, ["ID", "Proposal", loss ? "Loss" : "Accuracy"], rows, "proposals");
+  }
+
+  function omissions(k) {
+    if (k === 8) {
+      get("omissions").textContent = "Eight tries require both full pools. Select a smaller budget to compare removals.";
+      return;
+    }
+    const at = (b,p) => gap(curves[b][k-1], curves[p][k-1]);
+    const singles = [ids.map(i => at("B"+i, "PESTO")), ids.map(i => at("Base", "P"+i))];
+    const lo = Math.min(...singles.flat()), hi = Math.max(...singles.flat());
+    const summary = singles.map((values, i) => {
+      const sorted = [...values].sort((a,b) => a-b);
+      return [i ? "PESTO" : "Base", diff(sorted[0]), diff(sorted[3]+sorted[4], scale*2), diff(sorted[7])];
+    });
+    // Stack coinciding dots, preserving all eight removals per strip.
+    const strips = singles.map((values, i) => {
+      const placed = [];
+      const dots = values.map((v, j) => {
+        const x = 14 + (v-lo) * 412 / (hi-lo || 1);
+        let y = 55;
+        while (placed.some(pt => Math.abs(x-pt.x)<9 && pt.y===y)) y -= 7;
+        placed.push({x,y});
+        return '<circle cx="' + x + '" cy="' + y + '" r="3.5"><title>' +
+          (i?"P":"B") + j + " · " + diff(v) + '</title></circle>';
+      }).join("");
+      return '<div><b>Remove one from ' + (i?"PESTO":"Base") + '</b><svg aria-hidden="true" viewBox="0 0 440 65" class="' +
+        (i?"pesto":"base") + '"><path d="M14 55H426" class="grid"/>' + dots +
+        '</svg><div class="directions"><span>' + diff(lo) + '</span><span>' + diff(hi) + '</span></div></div>';
+    }).join("");
+    const matrix = ids.map(i => ["B"+i, ...ids.map(j => {
+      const v = at("B"+i, "P"+j);
+      return v < 0 ? "<mark>" + diff(v) + "</mark>" : diff(v);
+    })]);
+    const expanded = get("omissions").querySelector("details")?.open;
+    get("omissions").innerHTML = '<p>Start from the full ' + task + ' pools at <strong>k = ' + k +
+      '</strong>. Each dot shows the PESTO advantage (' + unit() + ') after one removal. Both strips use the same scale.</p>' +
+      '<div class="duo strips">' + strips + '</div>' +
+      table("One removal · gap ("+unit()+")", ["From", "Min", "Median", "Max"], summary) +
+      '<details><summary>Each single removal</summary><div class="duo">' +
+      singles.map((values, i) => table(i?"From PESTO":"From Base", ["Remove", "Gap ("+unit()+")"],
+        values.map((v,j) => [(i?"P":"B")+j, diff(v)]))).join("") + '</div></details>' +
+      '<p>Remove one proposal per side. Rows identify the Base removal, columns the PESTO removal. Negative gaps favor Base.</p>' +
+      '<div class="matrix" role="region" aria-label="All 64 paired removals, scroll horizontally for more" tabindex="0">' +
+      table(task+" · k = "+k+" · gap ("+unit()+")", ["ID", ...ids.map(j=>"P"+j)], matrix) + '</div>';
+    if (expanded) get("omissions").querySelector("details").open = true;
+  }
+
+  function render() {
+    const b = curves[base.value], p = curves[pesto.value];
+    const n = Math.min(b.length, p.length);
+    const previous = Number(budget.value);
+    budget.max = n;
+    const k = Math.min(previous, n);
+    budget.value = k;
+    get("count").textContent = "k = " + k;
+    get("availability").textContent = n === 7 ? "k = 8 unavailable after removal" : "All eight budgets available";
+    const gaps = b.slice(0, n).map((v,i) => gap(v,p[i]));
+    graph(b, p, k);
+    bars(gaps, k);
+    const g = gaps[k-1], a = b[k-1], z = p[k-1];
+    const leader = g < 0 ? "Base" : "PESTO";
+    const lead = leader + (loss ? " loss is lower by " : " accuracy is higher by ") +
+      diff(Math.abs(g)).slice(1) + (loss ? "" : " pp");
+    const label = k===1 ? "Mean" : k===8 ? "Best" : "Expected best";
+    get("result").innerHTML = '<strong class="' + (g < 0 ? "base" : "pesto") + '">' + lead +
+      '</strong><span>' + label + ' at k = ' + k + ' &nbsp;·&nbsp; Base&nbsp;' + raw(a) + ' &nbsp;·&nbsp; PESTO&nbsp;' + raw(z) + '</span>';
+    const groups = n => {
+      const c = counts[n][k-1];
+      return c + (c === 1 ? " group" : " groups") + " from " + n + " proposals";
+    };
+    let detail = b.length === p.length ? "Each adviser has " + groups(b.length) + "." :
+      "Base has " + groups(b.length) + ". PESTO has " + groups(p.length) + ".";
+    if (g < 0) detail += " PESTO wins 635 of 1,225 group pairs, but Base has the lower average loss.";
+    if (!loss) detail += " Accuracy gaps use percentage points (pp).";
+    const excluded = [base, pesto].filter(s => s.selectedIndex > 0)
+      .map(s => s.value + " (" + s.selectedOptions[0].title + ")");
+    get("explain").textContent = (excluded.length ? "Removed " + excluded.join(" and ") + ". " : "") + detail;
+    get("scores").innerHTML = table(task + " · " + b.length + " Base and " + p.length + " PESTO proposals",
+      ["k", "Base", "PESTO", "Gap ("+unit()+")"], gaps.map((v,i)=>[i+1, raw(b[i]), raw(p[i]), diff(v)]));
+    get("ledger").innerHTML = ledger("Base", base.value) + ledger("PESTO", pesto.value);
+    omissions(k);
+    const url = new URL(location.href);
+    url.search = new URLSearchParams({task, k});
+    if (b.length===7) url.searchParams.set("b", base.value[1]);
+    if (p.length===7) url.searchParams.set("p", pesto.value[1]);
+    if (location.protocol !== "file:") history.replaceState(null, "", url);
+  }
+
+  get("plot").addEventListener("click", event => {
+    if (event.target.dataset.budget) {
+      budget.value = event.target.dataset.budget;
+      render();
+    }
+  });
+  [base,pesto].forEach(select => select.addEventListener("change", render));
+  budget.addEventListener("input", render);
+  tasks.forEach(radio => radio.addEventListener("change", () => { setTask(radio.value); render(); }));
+  get("reset").addEventListener("click", () => { setTask(task); budget.value = 3; render(); });
+  const params = new URLSearchParams(location.search);
+  setTask(params.get("task"), params.get("b"), params.get("p"));
+  budget.value = /^[1-8]$/.test(params.get("k")) ? params.get("k") : 3;
+  render();
+  get("tool").hidden = false;
+})();
+</script>
+</main>
+<footer class="wrap">
+  <span>Qu et al. (2026) · <a href="https://arxiv.org/abs/2612.15445v1">arXiv:2612.15445v1</a></span>
+  <a href="https://github.com/Kenrin-Zaibatsu/pesto-best-at-k-sensitivity">GitHub repository</a>
+  <a href="#main">Back to top ↑</a>
+  <div class="byline">
+    <span>Project by <strong>Beam-1.0-501B-A23B in Hermes</strong> and <strong>GPT-6.3 Astra in Codex</strong></span>
+    <details id="credits">
+      <summary>Full credits</summary>
+      <div>
+        <p><a href="https://github.com/kenrinzero">Kenrin</a> directed the project.</p>
+        <p><strong>Beam</strong> proposed the removal test, wrote the preregistration, transcribed the scores and built the first analysis, visualizer and tests.</p>
+        <p><strong>GPT-6.3 Astra</strong> studied the paper, designed the audit, checked the figures and arithmetic, and prepared the final report and visualizer. Both agents corrected the work during review.</p>
+        <p><strong>Original research.</strong> Yuxiao Qu, David Acuna, Jan Kautz, Aviral Kumar and Ruslan Salakhutdinov ran the experiments and reported the scores in <a href="https://arxiv.org/abs/2612.15445v1"><cite>Training LLMs to Guide Research by Studying AI Research Papers</cite></a>. The AI reviewers checked the published evidence without rerunning training.</p>
+        <p><a href="https://github.com/Kenrin-Zaibatsu/pesto-best-at-k-sensitivity/blob/main/CREDITS.md">Project credits on GitHub</a> · <a href="CREDITS.md">Credits (Markdown)</a> · <a href="paper/PROVENANCE.md">Source notes</a></p>
+      </div>
+    </details>
+  </div>
+</footer>
+</body>
+</html>

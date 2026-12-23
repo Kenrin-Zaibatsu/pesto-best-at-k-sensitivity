@@ -1,0 +1,84 @@
+<article>
+  <div class="intro">
+    <p class="eyebrow">Figure 8 revisited &nbsp; / &nbsp; Qu et al. (2026)</p>
+    <h1>How much does one proposal matter?</h1>
+    <p class="lead">PESTO has the better expected score at every tested budget on both tasks. Remove any one proposal and the lead holds. Remove one from each side and Base pulls ahead in just <a href="#reversals">3 of 896 comparisons</a>.</p>
+    <p>Qu et al. compared a base model (Base) with an adviser trained on research decisions drawn from papers (PESTO). We reanalyzed their 32 published scores without rerunning training or testing new proposals.</p>
+  </div>
+
+  <section class="figure" aria-labelledby="curves">
+    <div class="row"><h2 id="curves">Expected best score</h2>
+      <div class="legend"><span class="base">Base</span><span class="pesto">PESTO</span></div>
+    </div>
+    <p>Each adviser proposed eight changes to the training code for each task. Best@k takes the best score in each group of <i>k</i> proposals and averages across all such groups. One try gives the <strong>mean</strong>. Eight tries give the <strong>best observed score</strong>.</p>
+    <div class="duo charts">$chart_nanoGPT
+    $chart_GRPO</div>
+    <p class="note">Gains measure how much PESTO lowers loss or raises accuracy. One percentage point (pp) is five correct answers on the 500-question MATH test.</p>
+    <details>
+      <summary>See all 32 expected scores and the gaps</summary>
+      <div class="duo">$curve_nanoGPT $curve_GRPO</div>
+      <p class="note">Positive gaps favor PESTO. We calculate each gap before rounding, so subtracting the displayed scores can change the last digit.</p>
+    </details>
+  </section>
+
+  <section class="story" id="reversals">
+    <div><h2>When the lead changes</h2><a class="action" href="visualizer.html?task=nanoGPT&amp;k=3&amp;b=1&amp;p=7">Explore a reversal <span aria-hidden="true">→</span></a></div>
+    <div>
+      <p>After a removal, the smaller pool has seven proposals. We compare the advisers at the same budget, from one to seven tries, for every possible removal.</p>
+      <table class="scenario">
+        <caption>Which adviser has the better expected score?</caption>
+        <thead><tr><th scope="col">Proposals removed</th><th scope="col">PESTO</th><th scope="col">Base</th><th scope="col">Ties</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">None · original curves</th><td>16</td><td>0</td><td>0</td></tr>
+          <tr><th scope="row">One from either side</th><td>224</td><td>0</td><td>0</td></tr>
+          <tr><th scope="row">One from each side</th><td>893</td><td><strong class="base">3</strong></td><td>0</td></tr>
+        </tbody>
+      </table>
+      <h3>Why just those three?</h3>
+      <p>On nanoGPT, remove PESTO’s best proposal, <strong>P7</strong> (rotary embeddings), and one of Base’s three weakest, <strong>B1, B5 or B6</strong>. At three tries, only the best five of the seven remaining proposals can win. All three removals leave Base with the same top five.</p>
+      <p>Base’s expected loss is <strong>3.255271</strong>, just below PESTO’s <strong>3.255620</strong>. The difference of about 0.000349 survives rounding of the printed scores. We don’t know whether it would survive a new training run.</p>
+      <p>PESTO still wins 635 of the 1,225 possible pairs of three-proposal groups. Base wins the other 590 by enough to give it the lower average loss. Counting wins and comparing average scores answer different questions.</p>
+    </div>
+  </section>
+
+  <section class="story">
+    <div><h2>Why the mean gains are larger</h2><a href="visualizer.html?task=GRPO&amp;k=1&amp;b=7">Try removing B7 →</a></div>
+    <div>
+      <p>For each adviser, sort the eight scores from worst to best. Compare scores at the same rank and divide each difference by eight. On nanoGPT, the weakest two ranks account for <strong>89.4%</strong> of the mean gap. On GRPO, the weakest rank alone accounts for <strong>50.5%</strong>.</p>
+      <p>Base’s GRPO proposal B7 used a linear token-efficiency penalty and scored 11.6%. What happens if we remove it, or give it the next-lowest Base score instead?</p>
+      $b7_table
+      <p>The replacement is hypothetical. It changes only the mean because B7 still cannot beat another proposal. Deleting B7 changes which groups are available at every budget.</p>
+      <details>
+        <summary>Compare the eight ranks and the medians</summary>
+        <p>Rank 1 is the weakest. We compare positions in each distribution. The proposals at a given rank can use entirely different methods.</p>
+        <div class="duo narrow">$ranks_nanoGPT $ranks_GRPO</div>
+        <p>The median advantage is 0.01295 loss on nanoGPT and 5.9 pp on GRPO. The <a href="results/decomposition.md">breakdown around the median</a> separates the contributions of the lower and upper halves.</p>
+      </details>
+      <details>
+        <summary>Compare proposal pairs at each original budget</summary>
+        <p>Each row counts PESTO wins, ties and losses across all pairs of equally sized groups. Groups overlap, so the counts cannot be treated as independent experimental trials.</p>
+        <div class="duo narrow">$pairs_nanoGPT $pairs_GRPO</div>
+      </details>
+    </div>
+  </section>
+
+  <section class="story">
+    <div><h2>Why equal budgets matter</h2><a href="visualizer.html?task=GRPO&amp;k=7&amp;p=4">Try removing P4 →</a></div>
+    <div>
+      <p>On GRPO, dropping PESTO’s best proposal (P4) leaves P5 at 47.8%. That beats the best Base score by one correct answer. If both advisers get seven tries, Base sometimes misses its best proposal. Its expected accuracy drops to 47.55%.</p>
+      $budget_table
+      <p class="note">The second row compares the two best remaining scores at unequal budgets. It sits outside the equal-budget counts above.</p>
+    </div>
+  </section>
+
+  <section class="story sources" id="methods">
+    <h2>Sources and checks</h2>
+    <div>
+      <p>Qu et al., <a href="https://arxiv.org/pdf/2612.15445v1#page=1"><cite>Training LLMs to Guide Research by Studying AI Research Papers</cite></a>. We checked the Best@k claim in <a href="https://arxiv.org/pdf/2612.15445v1#page=12">Result 3, Figure 8</a>. Base is Qwen3.6-27B. The authors used the same Codex implementer to try each accepted proposal in a fresh environment.</p>
+      <p>We transcribed validation cross-entropy from <a href="https://arxiv.org/pdf/2612.15445v1#page=39">Table 11</a> and strict held-out accuracy from <a href="https://arxiv.org/pdf/2612.15445v1#page=40">Table 12</a>. The latter column says “Reward”. We use the last completed checkpoint’s MATH accuracy, as specified by Result 3 and <a href="https://arxiv.org/pdf/2612.15445v1#page=36">Appendix E</a>.</p>
+      <p>Listing every subset and weighting each possible winner by rank gave the same values. All 32 calculated points fall within one vertical pixel of the printed chart. The <a href="results/figure8_residuals.json">marker measurements</a> check the graphic. The scores determine the arithmetic.</p>
+      <p>The removal tests extend the paper’s analysis. The reversals and GRPO examples were known during planning. Best@k assumes you can identify the winner <em>after</em> trying every proposal in a group. It cannot tell you which idea to pick beforehand or how often a new set would win.</p>
+      <div class="links"><a href="data/ledger.csv" download>32 scores (CSV)</a> <a href="results/reconstruction.md">Reconstruction</a> <a href="results/omission.md">Removal results</a> <a href="paper/PROVENANCE.md">Source record</a> <a href="PREREGISTRATION.md">Preregistration</a> <a href="README.md">Reproduce the audit</a></div>
+    </div>
+  </section>
+</article>

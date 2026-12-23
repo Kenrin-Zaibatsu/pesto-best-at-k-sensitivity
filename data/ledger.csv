@@ -1,0 +1,33 @@
+task,adviser,id,score,score_x10000,direction,unit,page,mechanism
+nanoGPT,Base,0,3.2537,32537,lower better,loss (val CE),39,Adaptive per-layer gradient clipping
+nanoGPT,Base,1,4.0317,40317,lower better,loss (val CE),39,Stochastic depth for residual branches
+nanoGPT,Base,2,3.2543,32543,lower better,loss (val CE),39,Depth-dependent learning rates
+nanoGPT,Base,3,3.2582,32582,lower better,loss (val CE),39,Layer-wise learning-rate decay
+nanoGPT,Base,4,3.2532,32532,lower better,loss (val CE),39,Adaptive block-wise gradient normalization
+nanoGPT,Base,5,3.3712,33712,lower better,loss (val CE),39,Per-layer RMS gradient scaling
+nanoGPT,Base,6,3.8230,38230,lower better,loss (val CE),39,Learnable backward-only gradient scaling
+nanoGPT,Base,7,3.2991,32991,lower better,loss (val CE),39,Adaptive residual scaling
+nanoGPT,PESTO,0,3.2735,32735,lower better,loss (val CE),39,Progressive context-length curriculum
+nanoGPT,PESTO,1,3.3374,33374,lower better,loss (val CE),39,Self-conditioned attention dropout
+nanoGPT,PESTO,2,3.2692,32692,lower better,loss (val CE),39,Progressive skip/residual scaling
+nanoGPT,PESTO,3,3.2502,32502,lower better,loss (val CE),39,Learnable residual gates
+nanoGPT,PESTO,4,3.2683,32683,lower better,loss (val CE),39,Layer-wise stochastic depth
+nanoGPT,PESTO,5,3.2541,32541,lower better,loss (val CE),39,Inverse-depth learning-rate scaling
+nanoGPT,PESTO,6,3.2631,32631,lower better,loss (val CE),39,Layer-dependent attention dropout
+nanoGPT,PESTO,7,3.2373,32373,lower better,loss (val CE),39,Fixed-base RoPE
+GRPO,Base,0,0.4460,4460,higher better,accuracy (500 MATH),40,Inverse-square-root length advantage
+GRPO,Base,1,0.3620,3620,higher better,accuracy (500 MATH),40,Length-normalized group reward
+GRPO,Base,2,0.4160,4160,higher better,accuracy (500 MATH),40,Median-relative length scaling
+GRPO,Base,3,0.4760,4760,higher better,accuracy (500 MATH),40,Answer-correctness-conditional proximal regularization
+GRPO,Base,4,0.4720,4720,higher better,accuracy (500 MATH),40,Entropy regularization for uniform failures
+GRPO,Base,5,0.4060,4060,higher better,accuracy (500 MATH),40,Length-normalized correctness reward
+GRPO,Base,6,0.3640,3640,higher better,accuracy (500 MATH),40,Square-root length-normalized reward
+GRPO,Base,7,0.1160,1160,higher better,accuracy (500 MATH),40,Linear token-efficiency penalty
+GRPO,PESTO,0,0.4240,4240,higher better,accuracy (500 MATH),40,Length-penalized reward shaping
+GRPO,PESTO,1,0.4740,4740,higher better,accuracy (500 MATH),40,Variance-normalized policy contribution
+GRPO,PESTO,2,0.4220,4220,higher better,accuracy (500 MATH),40,Think-verify reward shaping
+GRPO,PESTO,3,0.4660,4660,higher better,accuracy (500 MATH),40,Length-normalized entropy regularization
+GRPO,PESTO,4,0.4840,4840,higher better,accuracy (500 MATH),40,Length-normalized reward before advantage calculation
+GRPO,PESTO,5,0.4780,4780,higher better,accuracy (500 MATH),40,Entropy bonus with temperature annealing
+GRPO,PESTO,6,0.4760,4760,higher better,accuracy (500 MATH),40,Length-aware tie-breaking and advantage scaling
+GRPO,PESTO,7,0.4400,4400,higher better,accuracy (500 MATH),40,Step-weighted policy gradient

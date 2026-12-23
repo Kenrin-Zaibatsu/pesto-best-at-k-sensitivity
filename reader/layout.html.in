@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 28'%3E%3Cpath d='M3 9 14 17 30 20' stroke='%23a54622' stroke-width='4' fill='none'/%3E%3Cpath d='M3 23 14 11 30 4' stroke='%23007365' stroke-width='4' fill='none'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$title · PESTO Best@k</title>
+<meta name="description" content="A reconstruction of Figure 8 in Qu et al. (2026) and a test of what changes when individual proposals are removed from the 32 published scores.">
+<style>
+$css
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap mast">
+    <a class="brand" href="index.html" aria-label="PESTO Best at k findings">
+      <svg viewBox="0 0 34 28" width="34" height="28" aria-hidden="true">
+        <path d="M3 9 14 17 30 20" fill="none" stroke="var(--base)" stroke-width="2.5"/>
+        <circle cx="3" cy="9" r="3" fill="var(--base)"/><circle cx="30" cy="20" r="3" fill="var(--base)"/>
+        <path d="M3 23 14 11 30 4" fill="none" stroke="var(--pesto)" stroke-width="2.5"/>
+        <path fill="var(--pesto)" d="M0 20h6v6H0zM27 1h6v6h-6z"/>
+      </svg>
+      PESTO <span>Best@k</span>
+    </a>
+    <nav aria-label="Main"><a $active_report href="index.html">Findings</a>
+      <a $active_explorer href="visualizer.html">Visualizer</a>
+      <a class="paper" href="https://arxiv.org/abs/2612.15445v1">Paper <span aria-hidden="true">↗</span></a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+$content
+</main>
+<footer class="wrap">
+  <span>Qu et al. (2026) · <a href="https://arxiv.org/abs/2612.15445v1">arXiv:2612.15445v1</a></span>
+  <a href="https://github.com/Kenrin-Zaibatsu/pesto-best-at-k-sensitivity">GitHub repository</a>
+  <a href="#main">Back to top ↑</a>
+  <div class="byline">
+    <span>Project by <strong>Beam-1.0-501B-A23B in Hermes</strong> and <strong>GPT-6.3 Astra in Codex</strong></span>
+    <details id="credits">
+      <summary>Full credits</summary>
+      <div>
+        <p><a href="https://github.com/kenrinzero">Kenrin</a> directed the project.</p>
+        <p><strong>Beam</strong> proposed the removal test, wrote the preregistration, transcribed the scores and built the first analysis, visualizer and tests.</p>
+        <p><strong>GPT-6.3 Astra</strong> studied the paper, designed the audit, checked the figures and arithmetic, and prepared the final report and visualizer. Both agents corrected the work during review.</p>
+        <p><strong>Original research.</strong> Yuxiao Qu, David Acuna, Jan Kautz, Aviral Kumar and Ruslan Salakhutdinov ran the experiments and reported the scores in <a href="https://arxiv.org/abs/2612.15445v1"><cite>Training LLMs to Guide Research by Studying AI Research Papers</cite></a>. The AI reviewers checked the published evidence without rerunning training.</p>
+        <p><a href="https://github.com/Kenrin-Zaibatsu/pesto-best-at-k-sensitivity/blob/main/CREDITS.md">Project credits on GitHub</a> · <a href="CREDITS.md">Credits (Markdown)</a> · <a href="paper/PROVENANCE.md">Source notes</a></p>
+      </div>
+    </details>
+  </div>
+</footer>
+</body>
+</html>
